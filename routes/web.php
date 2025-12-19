@@ -8,9 +8,16 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SaleItemController;
 use App\Http\Controllers\POSController;
+use App\Http\Controllers\SimpleLoginController;
 
 
-Route::get('/', [POSController::class, 'index']); // POS uses layouts.app
+/* LOGIN */
+Route::get('/login', [SimpleLoginController::class, 'loginForm']);
+Route::post('/login', [SimpleLoginController::class, 'login']);
+Route::get('/logout', [SimpleLoginController::class, 'logout']);
+
+/* POS */
+Route::get('/', [POSController::class, 'index']);
 Route::post('/pos/add-item', [POSController::class, 'addItem']);
 Route::post('/pos/remove-item/{id}', [POSController::class, 'removeItem']);
 Route::post('/pos/checkout', [POSController::class, 'checkout']);

@@ -94,7 +94,7 @@ class POSController extends Controller
         // Create sale (no login system yet, user_id nullable)
         $sale = Sale::create([
             'date_time' => now(),
-            'user_id' => null,
+            'user_id' => session('pos_user_id'),
             'total' => $total,
             'paid' => $request->paid
         ]);
